@@ -16,7 +16,7 @@
   - [iOS 直连 LinuxDo](note/大窝随笔/iOS_直连_LinuxDo.md) 2026-10-13
 
 - dev
-  - [Trae 项目规则](note/dev/Trae_项目规则.md) 2026-12-04
+  - [Trae 项目规则](note/dev/Trae_项目规则.md) 2026-12-17
   - [GitHub 代理加速](note/dev/GitHub_代理加速.md) 2026-10-30
   - [免费 API 多渠道聚合](note/dev/免费_API_多渠道聚合.md) 2026-10-30
   - [Windows 上禁用 CapsLock 键](note/dev/Windows_上禁用_CapsLock_键.md) 2026-10-13
