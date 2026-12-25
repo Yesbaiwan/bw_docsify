@@ -70,9 +70,9 @@
 
 /* ---------- 站点名 / 搜索框（v4 观感） ---------- */
 .sidebar .app-name {
+  font-family: 'LXGW WenKai Medium', 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 24px;
   margin: 0 0 16px;
-  /* 主题默认 600 字重，霞鹜文楷无此字面会映射到 700 粗体，显得过重，调回 500 */
   font-weight: 500;
 }
 

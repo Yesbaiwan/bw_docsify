@@ -15,4 +15,4 @@ npm install
 npm run dev
 ```
 
-开发见 [AGENTS.md](AGENTS.md)。
+开发与维护注意事项见 [AGENTS.md](AGENTS.md)。

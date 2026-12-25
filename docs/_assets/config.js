@@ -46,8 +46,6 @@ window.$docsify = {
   // Mermaid 配置（docsify-mermaid 读取）
   mermaidConfig: {
     querySelector: '.mermaid',
+    themes: false, // 站点仅浅色主题，关闭跟随系统明暗切换
   },
-
-  // LaTeX 公式配置（docsify-latex 读取，默认 $...$ / $$...$$）
-  latex: {},
 };

@@ -1,7 +1,7 @@
 /* ============================================================
    行内代码样式 + 点击复制
    说明：覆盖 vue 附加主题的橘色 --code-color(#e96900)，
-     配色对齐 Shiki catppuccin-latte 代码块（mantle 底 / text 字色）
+     配色对齐代码块（catppuccin-latte：mantle 底 / text 字色）
    依赖：_assets/inline-code.js（点击复制 + 气泡提示）
    ============================================================ */
 
@@ -9,9 +9,13 @@
   color: #4c4f69;
   background: #e6e9ef;
   border-radius: 4px;
-  padding: 0.15em 0.4em;
-  /* 主题默认 0.875rem(14px) 比正文(15px) 小一号，放在标题里更悬殊；改为随所在文字 */
-  font-size: 1em;
+  padding: 0.08em 0.35em;
+  /* 与代码块 14px 对齐（正文 15px × 0.93 ≈ 14px）；等宽字体视觉上比楷体偏大，
+     用 1em 会显得突兀，同时用 em 保证在标题里跟随字号缩放 */
+  font-size: 0.93em;
+  /* 行内代码跨行时每段都保留圆角内边距 */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* 可点击复制的行内代码（inline-code.js 绑定后标记） */

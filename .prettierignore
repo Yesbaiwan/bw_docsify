@@ -1,4 +1,5 @@
 # 忽略 Prettier 格式化
 docs/_sidebar.md
 docs/home.md
+docs/_assets/vendor/
 scripts/template.md

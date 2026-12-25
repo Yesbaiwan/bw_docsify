@@ -1,78 +1,52 @@
 # AGENTS.md
 
-## 项目概览
+## 项目约定
 
-- Docsify 中文极简静态博客，无构建步骤：`docs/` 即站点根目录，GitHub Pages / 静态服务器直接服务其中文件。
-- 文章在 `docs/note/<分类>/`（`.md`）；图片图标在 `docs/_media/`；自定义样式与脚本在 `docs/_assets/`（逐文件说明见下）。
-- `scripts/` 为本地工具；`docs/_sidebar.md` 与 `docs/home.md` 是生成产物，不要手改。
-
-## 目录结构
-
-```
-docs/
-├── index.html        # 入口：只含引用，不写内联逻辑
-├── _assets/          # 自研样式与脚本
-├── _media/           # 图片图标
-├── _sidebar.md       # 生成产物
-├── home.md           # 生成产物
-└── note/<分类>/      # 文章
-```
+- Docsify 极简静态博客，无构建步骤；`docs/` 即站点根目录。
+- 文章放 `docs/note/<分类>/`，文件名用下划线代替空格；`docs/note/Archive` 不展示。
+- `docs/_sidebar.md`、`docs/home.md` 是脚本生成产物，不要手改；增删或移动文章后重新生成并核对 diff。
+- 前端能力写成 `docs/_assets/` 下独立 css/js，`index.html` 只加引用；`docs/_assets/vendor/` 是第三方原始文件，不要修改，也不要格式化。
+- 视觉与样式改动优先复用现有 CSS 变量和结构，不引入构建工具或框架。
 
 ## 常用命令
 
 ```bash
-npm install                     # 安装开发依赖
-npm run dev                     # docsify serve docs --port 4000（需全局 docsify-cli）
-npm run format                  # Prettier 格式化仓库
-npx prettier --check .          # 格式检查
-node scripts/update-sidebar.js  # 扫描 docs/note 生成侧边栏与首页
-node scripts/check-spaces.js    # 检查文章目录/文件名中的空格
+npm install
+npm run dev                     # 需全局 docsify-cli
+npm run format
+node scripts/update-sidebar.js
+node scripts/check-spaces.js
 ```
 
-新增或移动文章后运行 `update-sidebar.js`，并用 `git diff` 核对生成的导航。
+本地 `docsify serve` 不压缩，判断首屏性能不能只看本地。
 
-## docs/_assets/ 资产说明
+## 修改时容易踩的坑
 
-| 文件                                 | 职责                                                           |
-| ------------------------------------ | -------------------------------------------------------------- |
-| `theme.css`                          | 页面观感：正文字体、标题层级、内容区宽度、链接样式、更新时间戳 |
-| `sidebar.css` + `sidebar.js`         | 自定义侧边栏（v4 观感：文件图标、折叠、宽度），替代社区插件    |
-| `code-block.css` + `code-block.js`   | 代码块：Shiki 高亮（catppuccin-latte）+ 悬停复制按钮           |
-| `inline-code.css` + `inline-code.js` | 行内代码：配色对齐代码块、字号随正文；点击整段复制（气泡反馈） |
-| `click-heart.js`                     | 红心点击特效（本地自研，样式由 JS 注入，替代已弃用的 CDN 库）  |
-| `config.js`                          | `window.$docsify` 全局配置（须在 docsify.min.js 之前加载）     |
-| `mermaid.js`                         | Mermaid ESM 引擎加载与初始化，暴露 `window.mermaid` 给插件     |
+### 首屏性能（访客以国内无代理网络为主）
 
-## 依赖与版本策略
+- 首屏 JS/CSS 一律同源自托管，第三方只允许字体 woff2 与 Mermaid 引擎，且都必须按需加载；不要新增阻塞首屏的外部资源。
+- 大体积字体 CSS 必须保持异步加载；Maple Mono 的 CSS 只在页面含代码时注入。
+- 不要把 KaTeX、Mermaid、代码高亮改成全局加载（Shiki 已移除：避免异步闪烁与约 400KB 开销）。
 
-`docs/index.html` 中所有 CDN 依赖一律**固定版本号**，禁止 `@latest`、未固定版本、GitHub 仓库 `@main` 引入：
+### 按需加载的三个机关
 
-- 核心与官方插件：docsify@5（含 core/vue 主题、zoom-image、search）
-- 第三方插件：katex@0.19 + docsify-latex@0.5.2、mermaid@12 + docsify-mermaid@2.0.1、docsify-pagination@2.10.1、docsify-count@1.1.0、docsify-updated@1.0.5
-- 字体：lxgw-wenkai-webfont@1.7.0、@mogeko/maple-mono-cn@7.9.0
+- 公式：`math.js` 只识别 `$...$` 与 `$$...$$`，不支持 `\(...\)`、`\[...\]`；渲染仍走官方 KaTeX。
+- Mermaid：`docsify-mermaid` 负责围栏转换与后续渲染，`mermaid.js` 负责首次加载引擎并渲染当前页，两者都不能删。
+- 代码高亮：docsify 自带的 Prism 不会自动高亮，由 `code-block.js` 在渲染后同步处理；新增语言要把对应 prismjs 组件追加进 `vendor/prism/prism-langs.min.js`。
 
-升级依赖的注意事项：
+### 依赖升级
 
-- 升级后必须本地起服务用浏览器回归：代码高亮、KaTeX 公式、Mermaid 图表、分页、字数统计、更新时间、搜索、图片缩放、红心特效，并确认 console 无报错。
-- `docsify-latex` 与 `docsify-mermaid` 均已停更，但是 v5 下的社区标准方案，缺一不可（mermaid 渲染依赖 docsify-mermaid 触发）。若未来 v5 更新弄坏它们，参照自研插件方式接管。
-- v5 已废弃 `topMargin` 配置，锚点滚动偏移由 `theme.css` 的 `--scroll-padding-top` 提供，勿加回。
+- `vendor` 文件来自 npm 官方包；当前版本就看 `index.html` 与 `math.js` 里的 `?v=` 参数。
+- 替换 `vendor` 文件后**必须同步改对应 `?v=`**，否则长缓存会让老访客继续用旧文件；KaTeX 字体由 CSS 相对路径引用，若升级后字体有变化需一并处理。
+- 剩余外部依赖只有：霞鹜文楷 woff2（npmmirror 主、jsdelivr 备）、Maple Mono woff2（jsdelivr，npmmirror 未收录该包）、Mermaid 引擎（jsdelivr）。它们失败只导致字体回退或图表不渲染，不应阻塞页面。
+- 升级后浏览器回归：代码高亮与复制、公式、Mermaid（系统暗色下也应保持浅色）、搜索、侧边栏折叠、分页/字数/更新时间、红心，以及 console 无报错（测试文章的 placehold.co 占位图失败属预期）。
 
-## 字体
+### 字体
 
-- 正文用霞鹜文楷（CDN webfont），代码用 Maple Mono CN（`code-block.css` 的 `--font-code`）。
-- 行内代码字号用 `1em` 随所在文字，勿改回主题默认 `0.875rem`（比正文小一号，标题内更悬殊）。
-- 已知限制：霞鹜文楷 Bold 字面本身只比 Regular 粗三成左右，加粗观感偏温和；本机若装有同名霞鹜文楷（无 Bold 字面），webfont 加载失败时加粗会更弱。曾为此引入别名家族方案，已按要求回退，勿未经确认重做。
+- 霞鹜文楷 v1.530 没有 Bold：正文用 400，加粗元素与站点名用独立 family `LXGW WenKai Medium`（见 `theme.css`、`sidebar.css`）。
+- `vendor/docsify/vue.min.css` 已去掉原版 Google Fonts 的 `@import` 并改了字体变量，勿加回。
+- 行内代码字号 0.93em（正文 15px 时约等于代码块的 14px）：等宽字体视觉比楷体偏大，用 1em 会突兀；用 em 保证在标题里跟随缩放，勿改回固定 rem。
 
-## 编辑约定与边界
+### 其他
 
-- 新文章放 `docs/note/<分类>/`，文件名空格用下划线（导航显示时还原）；`docs/note/archive|Archive` 不进侧边栏与首页。
-- 前端能力一律做成 `docs/_assets/` 下独立 css/js 文件，`index.html` 只加 `<link>/<script>` 引用。
-- 修改 HTML/CSS/JS/Markdown 后：运行相关脚本并 `git diff` 核对。
-- JS/JSON 遵循 Prettier（单引号、2 空格、140 列）；文章 Markdown 交由 `npm run format` 统一格式。
-- 视觉修改优先复用现有文件的变量与结构，不引入新的构建工具或框架。
-
-## 注意事项
-
-- `node_modules/`、`package-lock.json` 均被 `.gitignore` 忽略，不入库。
-- `docs/index.html` 依赖 CDN，离线时插件与字体不完整。
-- 线上（GitHub Pages）需 commit + push 后才更新；本机预览用 `npm run dev`（端口 4000）。
+- docsify v5 已废弃 `topMargin`，锚点偏移由 `theme.css` 的 `--scroll-padding-top` 提供。

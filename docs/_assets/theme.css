@@ -7,14 +7,21 @@
 :root {
   --content-max-width: 75%;
   --scroll-padding-top: 30px;
+  /* 霞鹜文楷 v1.530 官方只提供 Light/Regular/Medium，加粗统一用 Medium(500) */
+  --strong-font-weight: 500;
+  --heading-font-weight: 500;
 }
 
 /* ---------- 正文字体 ---------- */
 body {
   font-family: 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   color: #1a1a1a !important;
-  /* 霞鹜文楷笔画偏细，主题默认 350 字重太淡，加粗到 500 */
-  font-weight: 500 !important;
+  font-weight: 400 !important;
+}
+
+/* 加粗元素（标题、strong、表头）使用 Medium 字重 */
+.markdown-section :is(h1, h2, h3, h4, h5, h6, strong, b, th) {
+  font-family: 'LXGW WenKai Medium', 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 /* ---------- 标题 ---------- */

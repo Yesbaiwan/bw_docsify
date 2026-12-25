@@ -1,7 +1,7 @@
 /* ============================================================
-   代码块样式（Shiki 高亮 + 复制按钮）
+   代码块样式（Prism 高亮 + 复制按钮）
    实现：.code-wrap 包裹容器 + 右上角复制按钮 + 触屏常显
-   依赖：docsify v5 主题变量（--margin-block）+ _assets/code-block.js
+   依赖：docsify v5 内置 Prism（token 类名）+ _assets/code-block.js
    调整指引：
      - 字体：改下方 :root 的 --font-code
      - 按钮样式：改 .code-wrap .copy-btn 对应属性
@@ -12,12 +12,13 @@
   --font-code: 'Maple Mono CN', monospace;
 }
 
-code,
-pre {
+/* 提高优先级以覆盖 docsify 主题给 .markdown-section code 的等宽字体 */
+.markdown-section code,
+.markdown-section pre {
   font-family: var(--font-code);
 }
 
-/* ---------- 代码块（Shiki 高亮后的结构） ---------- */
+/* ---------- 代码块 ---------- */
 .code-wrap {
   /* 外层容器不滚动，作为复制按钮的定位基准，
      代码块横向滚动时按钮固定在可见区域右上角 */
@@ -26,24 +27,92 @@ pre {
   margin-block: var(--margin-block);
 }
 
-pre.shiki {
+.code-wrap pre {
+  background: #eff1f5; /* catppuccin-latte base */
+  color: #4c4f69; /* text */
   border-radius: 8px;
   padding: 16px;
   overflow-x: auto;
-  font-family: var(--font-code);
   font-size: 14px;
   line-height: 1.6;
   /* 间距由 .code-wrap 承担 */
   margin-block: 0;
 }
 
-pre.shiki code {
+.code-wrap pre code {
   font-family: inherit;
   background: none;
+  color: inherit;
   /* 清除主题给行内 code 的 margin/padding（inline 元素的左右
      margin/padding 只推挤第一行，导致首行比其他行多缩进约 6px） */
   margin: 0;
   padding: 0;
+}
+
+/* ---------- Prism 配色（catppuccin-latte） ---------- */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #9ca0b0;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #7c7f93;
+}
+
+.token.keyword,
+.token.atrule {
+  color: #8839ef;
+}
+
+.token.function,
+.token.class-name,
+.token.tag,
+.token.property {
+  color: #1e66f5;
+}
+
+.token.string,
+.token.char,
+.token.attr-name,
+.token.attr-value,
+.token.builtin,
+.token.inserted,
+.token.selector {
+  color: #40a02b;
+}
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol {
+  color: #fe640b;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+  color: #04a5e5;
+}
+
+.token.variable,
+.token.deleted {
+  color: #d20f39;
+}
+
+.token.regex,
+.token.important {
+  color: #df8e1d;
+}
+
+.token.bold {
+  font-weight: 600;
+}
+
+.token.italic {
+  font-style: italic;
 }
 
 /* ---------- 复制按钮 ---------- */
