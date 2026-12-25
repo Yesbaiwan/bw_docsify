@@ -1,15 +1,10 @@
-/* ============================================================
-   代码块：docsify 内置 Prism 同步高亮 + 复制按钮
-   说明：
-     - Prism 核心与 html/css/js 由 docsify 内置，其余语言见 vendor/prism
-     - 同步高亮，不存在异步加载导致的闪烁
-     - 代码字体 Maple Mono CN 的 CSS 在页面含代码时才注入
-     - 复制按钮包在 .code-wrap 容器里，不随代码块横向滚动移动
-   ============================================================ */
+/* 代码块：用 docsify 内置的 Prism 高亮；渲染后按语言映射重新高亮并添加复制按钮
+   Prism 核心和 html/css/js 由 docsify 内置，其余语言在 vendor/prism；
+   Maple Mono 字体 CSS 只在有代码的页面加载 */
 (function () {
   'use strict';
 
-  const CODE_FONT_CSS = '_assets/vendor/fonts/maple-mono-cn.css';
+  const CODE_FONT_CSS = '_assets/vendor/fonts/maple-mono-cn.css?v=7.9.0';
   // docsify 未标注语言的代码块默认 lang 为 markup，映射成 markdown
   const LANG_ALIASES = { markup: 'markdown' };
 
@@ -36,8 +31,7 @@
     pre.className = '';
     window.Prism.highlightElement(code);
 
-    // 用外层容器包裹代码块，把按钮放到容器里而不是 pre 里，
-    // 这样 pre 横向滚动时按钮固定在可见区域右上角，不会跟着内容跑
+    // 按钮放在外层容器里，不随 pre 横向滚动
     const wrap = document.createElement('div');
     wrap.className = 'code-wrap';
     pre.replaceWith(wrap);
@@ -48,7 +42,7 @@
     btn.className = 'copy-btn';
     btn.textContent = '复制';
 
-    // 连点时不互相干扰（清除上一个恢复计时器）
+    // 清除上一次的恢复计时器，避免连点互相覆盖
     let resetTimer;
     btn.addEventListener('click', async () => {
       try {
