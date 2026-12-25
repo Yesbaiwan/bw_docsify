@@ -1,8 +1,5 @@
-/* ============================================================
-   Mermaid 图表引擎（按需加载）
-   说明：仅当页面出现 .mermaid 图表时才从 CDN 动态 import 引擎，
-     加载后交给 docsify-mermaid 插件（window.mermaid）继续负责后续渲染
-   ============================================================ */
+/* Mermaid 引擎按需加载：页面出现 .mermaid 才动态 import CDN 上的引擎；
+   加载后挂到 window.mermaid，后续渲染由 docsify-mermaid 插件负责 */
 const MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs';
 
 let loading;

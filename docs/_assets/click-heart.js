@@ -1,13 +1,9 @@
-/* ============================================================
-   红心点击特效（本地自研，替代 CDN 的 click-heart-animation）
-   说明：点击页面任意处，在光标位置散出若干红心粒子，上浮消散
-     样式由本文件注入 <style>，无需额外 css
-   ============================================================ */
+/* 点击页面时在光标位置散出红心粒子，样式由 JS 注入 */
 (function () {
   'use strict';
 
-  const HEART_COUNT = 8; // 每次点击生成的心形数量
-  const LIFE_MS = 900; // 粒子存活时长
+  const HEART_COUNT = 8;
+  const LIFE_MS = 900;
   const COLORS = ['#ff5b7f', '#ff7a9c', '#ff96b0', '#f94d6f'];
 
   const STYLE = `
@@ -55,14 +51,6 @@
     for (let i = 0; i < HEART_COUNT; i++) spawnHeart(e.clientX, e.clientY);
   }
 
-  function init() {
-    injectStyle();
-    document.addEventListener('click', onClick);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  injectStyle();
+  document.addEventListener('click', onClick);
 })();

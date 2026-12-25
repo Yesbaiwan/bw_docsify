@@ -1,34 +1,28 @@
-/* ============================================================
-   行内代码样式 + 点击复制
-   说明：覆盖 vue 附加主题的橘色 --code-color(#e96900)，
-     配色对齐代码块（catppuccin-latte：mantle 底 / text 字色）
-   依赖：_assets/inline-code.js（点击复制 + 气泡提示）
-   ============================================================ */
+/* 行内代码样式：配色对齐代码块（catppuccin-latte），点击复制逻辑在 inline-code.js */
 
 .markdown-section :not(pre) > code {
   color: #4c4f69;
   background: #e6e9ef;
   border-radius: 4px;
   padding: 0.08em 0.35em;
-  /* 与代码块 14px 对齐（正文 15px × 0.93 ≈ 14px）；等宽字体视觉上比楷体偏大，
-     用 1em 会显得突兀，同时用 em 保证在标题里跟随字号缩放 */
+  /* 0.93em 在正文 15px 时约等于代码块的 14px；用 em 以便在标题里跟着缩放 */
   font-size: 0.93em;
   /* 行内代码跨行时每段都保留圆角内边距 */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* 可点击复制的行内代码（inline-code.js 绑定后标记） */
+/* 可点击复制的行内代码（inline-code.js 绑定后加上 copyable） */
 .markdown-section :not(pre) > code.copyable {
   cursor: copy;
   transition: background-color 0.15s ease;
 }
 
 .markdown-section :not(pre) > code.copyable:active {
-  background: #ccd0da; /* catppuccin-latte surface0，按下轻反馈 */
+  background: #ccd0da;
 }
 
-/* 复制结果气泡：全站一个元素，钉在触发处上方 */
+/* 复制结果气泡，固定在被点击的元素上方 */
 .copy-tip {
   position: fixed;
   z-index: 99;

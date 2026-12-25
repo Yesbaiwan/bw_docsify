@@ -1,8 +1,4 @@
-/* ============================================================
-   LaTeX 公式：按需加载 KaTeX（$...$ 行内 / $$...$$ 块级）
-   说明：仅当前页面 markdown 含公式时才下载并渲染 KaTeX，
-     代码块与行内代码里的 $ 不参与公式解析
-   ============================================================ */
+/* 公式渲染：页面含 $...$ / $$...$$ 时才加载 KaTeX，代码里的 $ 不参与解析 */
 (function () {
   'use strict';
 
@@ -46,7 +42,11 @@
   const INLINE_RE = /(^|[^\\$])\$(?!\$|\s)((?:\\.|[^$\n\\])+?)(?<!\s)\$(?!\$|\d)/g;
 
   function hasMath(text) {
-    return text.includes('$') && (new RegExp(BLOCK_RE.source).test(text) || new RegExp(INLINE_RE.source).test(text));
+    if (!text.includes('$')) return false;
+    BLOCK_RE.lastIndex = 0;
+    if (BLOCK_RE.test(text)) return true;
+    INLINE_RE.lastIndex = 0;
+    return INLINE_RE.test(text);
   }
 
   function renderMath(protectedText, store, katex) {

@@ -1,10 +1,6 @@
 /* ============================================================
-   代码块样式（Prism 高亮 + 复制按钮）
-   实现：.code-wrap 包裹容器 + 右上角复制按钮 + 触屏常显
-   依赖：docsify v5 内置 Prism（token 类名）+ _assets/code-block.js
-   调整指引：
-     - 字体：改下方 :root 的 --font-code
-     - 按钮样式：改 .code-wrap .copy-btn 对应属性
+   代码块样式（Prism 配色 + 复制按钮）
+   token 类名来自 docsify 内置 Prism，交互逻辑在 code-block.js
    ============================================================ */
 
 /* ---------- 代码字体 ---------- */
@@ -12,7 +8,7 @@
   --font-code: 'Maple Mono CN', monospace;
 }
 
-/* 提高优先级以覆盖 docsify 主题给 .markdown-section code 的等宽字体 */
+/* 覆盖 docsify 主题默认的代码字体 */
 .markdown-section code,
 .markdown-section pre {
   font-family: var(--font-code);
@@ -20,10 +16,8 @@
 
 /* ---------- 代码块 ---------- */
 .code-wrap {
-  /* 外层容器不滚动，作为复制按钮的定位基准，
-     代码块横向滚动时按钮固定在可见区域右上角 */
+  /* 容器不滚动，作为按钮定位基准，代码块横向滚动时按钮固定在右上角 */
   position: relative;
-  /* 原主题给 pre 的上下间距移到容器上 */
   margin-block: var(--margin-block);
 }
 
@@ -35,7 +29,6 @@
   overflow-x: auto;
   font-size: 14px;
   line-height: 1.6;
-  /* 间距由 .code-wrap 承担 */
   margin-block: 0;
 }
 
@@ -43,8 +36,7 @@
   font-family: inherit;
   background: none;
   color: inherit;
-  /* 清除主题给行内 code 的 margin/padding（inline 元素的左右
-     margin/padding 只推挤第一行，导致首行比其他行多缩进约 6px） */
+  /* 清除主题给行内 code 的 margin/padding，否则代码块首行会多缩进 */
   margin: 0;
   padding: 0;
 }

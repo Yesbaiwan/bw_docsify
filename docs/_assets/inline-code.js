@@ -1,32 +1,13 @@
-/* ============================================================
-   行内代码：点击整段复制，气泡提示结果
-   依赖：docsify v5（通过 window.$docsify.plugins 挂载）
-   说明：样式在 _assets/inline-code.css；链接内的 code 不绑定，
-     避免点击复制与链接跳转冲突
-   ============================================================ */
+/* 行内代码点击整段复制并显示气泡；链接内的 code 不绑定，避免和链接跳转冲突 */
 (function () {
   'use strict';
 
-  // 优先 Clipboard API；http 等非安全上下文回退 execCommand
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-      document.body.appendChild(ta);
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch {
-        ok = false;
-      }
-      ta.remove();
-      return ok;
+      return false;
     }
   }
 

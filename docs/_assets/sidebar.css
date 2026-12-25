@@ -1,13 +1,10 @@
 /* ============================================================
-   自定义侧边栏样式（替代 docsify-sidebar-collapse 社区插件）
-   实现：文件夹/文件图标 + 折叠交互 + 旧版 v4 观感
-   依赖：docsify v5 原生生成的 .sidebar-nav / li.group / a.page-link 结构
-   调整指引：
-     - 图标：改 _assets/folder.svg / file.svg
-     - 间距/布局：改各节对应数值
+   自定义侧边栏样式（v4 观感：图标、折叠、宽度）
+   依赖 docsify v5 生成的 .sidebar-nav / li.group / a.page-link 结构，
+   折叠逻辑在 sidebar.js
    ============================================================ */
 
-/* ---------- 侧边栏宽度（v4 原值 300px，v5 默认 280px） ---------- */
+/* ---------- 侧边栏宽度（v4 为 300px） ---------- */
 :root {
   --sidebar-width: 300px;
 }
@@ -20,18 +17,18 @@
 
 .sidebar-nav li a {
   font-size: 14px;
-  padding-right: 0; /* v4 无右侧留白 */
+  padding-right: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* 嵌套子列表缩进（v4 为 15px，v5 默认 0.85em≈13.6px） */
+/* 子列表缩进（v4 为 15px） */
 .sidebar-nav li.group > ul {
   padding-left: 15px;
 }
 
-/* ---------- 列表布局（缩进 / 间距 / 光标） ---------- */
+/* ---------- 列表布局 ---------- */
 .sidebar-nav > ul {
   margin-left: 20px;
 }
