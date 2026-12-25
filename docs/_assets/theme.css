@@ -1,13 +1,9 @@
-/* ============================================================
-   页面级主题观感（字体 / 内容区宽度 / 标题样式 / 更新时间）
-   说明：docsify 主题之外的个性化调整，集中于此文件
-   ============================================================ */
+/* 页面级主题样式：字体、标题、内容区、更新时间 */
 
 /* ---------- 锚点滚动偏移（替代 v5 已废弃的 topMargin 配置） ---------- */
 :root {
   --content-max-width: 75%;
   --scroll-padding-top: 30px;
-  /* 霞鹜文楷 v1.530 官方只提供 Light/Regular/Medium，加粗统一用 Medium(500) */
   --strong-font-weight: 500;
   --heading-font-weight: 500;
 }
@@ -19,13 +15,12 @@ body {
   font-weight: 400 !important;
 }
 
-/* 加粗元素（标题、strong、表头）使用 Medium 字重 */
+/* 霞鹜文楷没有 Bold，标题、加粗和表头改用 Medium 字体 */
 .markdown-section :is(h1, h2, h3, h4, h5, h6, strong, b, th) {
   font-family: 'LXGW WenKai Medium', 'LXGW WenKai', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 /* ---------- 标题 ---------- */
-/* 字号：阶梯式等差递减（每级 0.2rem），H6 与正文同大 */
 .markdown-section h1 {
   font-size: 2rem;
 }
@@ -53,28 +48,27 @@ body {
   font-size: 1rem;
 }
 
-/* 标题间距恢复 v4 观感（v5 的 +* 规则会清零标题后元素及下一个标题的 margin-top，
-   导致标题与内容、连续标题之间间距过小） */
+/* 恢复 v4 的标题间距（v5 的 +* 规则会清零标题后的 margin-top） */
 .markdown-section :where(h1, h2, h3, h4, h5, h6) {
   margin-top: 2.5rem;
 }
 
-/* 标题后的普通元素恢复 margin-top（连续标题除外，其间距由后一个标题的 margin-top 决定） */
+/* 标题后的普通元素恢复间距（连续标题由下一条规则处理） */
 .markdown-section :is(h1, h2, h3, h4, h5, h6) + *:not(:is(h1, h2, h3, h4, h5, h6)) {
   margin-top: var(--margin-block);
 }
 
-/* 连续标题：显式恢复后一个标题的 margin-top（覆盖 v5 的 +* 清零规则） */
+/* 连续标题恢复后一个标题的间距 */
 .markdown-section :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
   margin-top: 2.5rem;
 }
 
-/* ---------- 内容区（v4 观感；宽度由上方 --content-max-width 变量控制） ---------- */
+/* ---------- 内容区（v4 观感） ---------- */
 .markdown-section {
   padding: 30px 15px 40px;
 }
 
-/* ---------- 内容区链接（默认清爽，悬停时保留反馈） ---------- */
+/* ---------- 内容区链接 ---------- */
 .markdown-section a:not(.anchor):not(.button) {
   color: var(--theme-color);
   text-decoration: none;
@@ -90,7 +84,7 @@ body {
   text-decoration: none;
 }
 
-/* ---------- 最后更新时间插件样式（docsify-updated 渲染的底部时间戳） ---------- */
+/* ---------- 更新时间（docsify-updated） ---------- */
 .update-time {
   color: gray;
   font-size: 12px;
@@ -98,4 +92,28 @@ body {
   margin-top: 20px;
   padding: 10px;
   border-top: 1px solid #eee;
+}
+
+/* ---------- 手机端阅读优化 ---------- */
+@media screen and (max-width: 768px) {
+  /* docsify 默认左右各留 45px，再叠加 75% 宽度限制，手机正文只剩约七成宽 */
+  :root {
+    --content-margin-inline: 20px;
+    --content-max-width: 100%;
+  }
+
+  .markdown-section {
+    padding: 20px 15px 32px;
+  }
+
+  /* 表格在窄屏改为单行展示、表格内横向滚动，避免列被压窄（单元格里链接甚至一个字一行） */
+  .markdown-section table {
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .markdown-section th,
+  .markdown-section td {
+    padding: 0.35em 0.6em;
+  }
 }
